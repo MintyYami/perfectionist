@@ -37,3 +37,6 @@ Desktop.ini
 # Notes
 GAME_SPEC.md
 CLAUDE.md
+
+# Claude Code local settings
+.claude/
