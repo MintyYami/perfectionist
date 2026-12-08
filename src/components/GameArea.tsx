@@ -2,11 +2,22 @@ import { useGame } from '../game/useGame.ts'
 import ResultPopup from './ResultPopup.tsx'
 import './GameArea.css'
 
-function GameArea() {
+interface GameAreaProps {
+  /** Called when a guess is submitted that is exactly right (off by 0). */
+  onPerfectHit: () => void
+}
+
+function GameArea({ onPerfectHit }: GameAreaProps) {
   const { challenge, target, guess, offBy, offByPercent, phase, setGuess, submit, playAgain } =
     useGame()
   const { Component } = challenge
   const showingResult = phase === 'result'
+
+  const handleSubmit = () => {
+    if (showingResult) return
+    if (offBy === 0) onPerfectHit()
+    submit()
+  }
 
   return (
     <div className="game">
@@ -21,7 +32,7 @@ function GameArea() {
           />
         </div>
 
-        <button type="button" className="button" onClick={submit} disabled={showingResult}>
+        <button type="button" className="button" onClick={handleSubmit}disabled={showingResult}>
           Submit
         </button>
       </main>
